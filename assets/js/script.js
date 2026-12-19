@@ -11,13 +11,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // Array of texts you want to cycle through
 const texts = [
-  "a computer science student at Cornell University.",
+  "a Cornell University graduate.",
+  "a software developer.",
   "a screenwriter.",
   "an amateur chef.",
   "a videographer.",
   "a competitive gamer.",
   "a drummer.",
-  "a software developer."
 ];
 
 
