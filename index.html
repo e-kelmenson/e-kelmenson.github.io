@@ -1,60 +1,9 @@
 ---
-layout: page
+layout: default
 title: Elizabeth Kelmenson's portfolio website.
 description: Hi, I'm Elizabeth. I'm a recent graduate of Cornell University with a Bachelor's degree in Computer Science.
 ---
 
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ page.title }}</title>
-  <meta name="description" content="{{ page.description }}">
-  <!-- Add your CSS links here -->
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap"
-    rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
-    rel="stylesheet">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Teko:wght@300..700&display=swap"
-    rel="stylesheet">
-
-
-</head>
-
-
-<body>
-  <header class="nav-container">
-    <nav>
-      <ul class="nav-bar">
-        <li><a href="/">Home</a></li>
-        <div class="right-nav">
-          <li><a href="/projects">Projects</a></li>
-          <li><a href="https://github.com/e-kelmenson">GitHub</a></li>
-          <li><a href="/assets/files/EKelmenson_Resume_0724.pdf">Resume</a></li>
-        </div>
-      </ul>
-    </nav>
-  </header>
-
-
-  <main>
     <div class="introduction">
       <h1 class="intro-text">&lt;Hi, I'm Elizabeth&gt;</h1>
       <p>I am <span id="animatedText"></span></p>
@@ -78,6 +27,26 @@ description: Hi, I'm Elizabeth. I'm a recent graduate of Cornell University with
           <li><a href="#" data-filter="non-technical">Non-technical</a></li>
           <li><a href="#" data-filter="all">All</a></li>
         </ul>
+      </div>
+
+      <div class="project" data-category="technical">
+        <div class="project-img">
+          <img src="{{ '/assets/files/Statline.png' | relative_url }}" alt="StatLine fantasy baseball management dashboard">
+        </div>
+        <div class="project-details">
+          <h3><a href="https://statline-2bxm.onrender.com/">StatLine</a></h3>
+          <p>A personal fantasy baseball management web app built with Flask.</p>
+        </div>
+      </div>
+
+      <div class="project" data-category="technical">
+        <div class="project-img">
+          <img src="{{ '/assets/files/Genusic.jpeg' | relative_url }}" alt="Genusic AI music generator interface">
+        </div>
+        <div class="project-details">
+          <h3><a href="https://github.com/e-kelmenson/AI-music-generator">Genusic - AI Music Generator</a></h3>
+          <p>Implemented an LSTM to generate music by continuing a song from a seed melody.</p>
+        </div>
       </div>
 
       <!-- Project 1 -->
@@ -218,13 +187,3 @@ description: Hi, I'm Elizabeth. I'm a recent graduate of Cornell University with
         <button type="submit">Send</button>
       </form>
     </section> -->
-
-
-  </main>
-
-
-  <script src="{{ '/assets/js/script.js' | relative_url }}"></script>
-
-</body>
-
-</html>

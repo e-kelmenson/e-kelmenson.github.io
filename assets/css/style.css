@@ -1,4 +1,14 @@
 /* Color scheme */
+html {
+  scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 :root {
   --primary-color: #2C3E50;
   /* Dark blue */
@@ -85,7 +95,7 @@ body {
   animation: iridescent 35s ease-in-out infinite;
   /* Animation to shift colors over time */
 
-  width: 100vw;
+  width: 100%;
   overflow-x: hidden;
 }
 
@@ -143,9 +153,7 @@ nav {
 
 nav ul.nav-bar {
   display: flex;
-  /* Display the list items in a row */
-  justify-content: space-between;
-  /* Distribute space between items */
+  justify-content: flex-start;
   list-style: none;
   /* Remove bullet points */
   padding: 0;
@@ -175,11 +183,8 @@ nav ul.nav-bar li a:hover {
   /* Change color on hover */
 }
 
-
-.right-nav {
-  display: flex;
-  /* Display the items in a row */
-  margin-right: 50px;
+.nav-home {
+  margin-right: auto;
 }
 
 #animatedText {
@@ -210,6 +215,9 @@ p {
 /* Main content styles */
 main {
   padding: 20px;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
 }
 
 /* Introduction section styles */
@@ -263,6 +271,11 @@ main {
   height: 700px;
   /* Set a specific height for the container if needed */
   /* opacity: 0.9; */
+}
+
+.design-container img {
+  max-width: 100%;
+  height: auto;
 }
 
 .centered-image {
@@ -345,6 +358,10 @@ main {
   gap: 10px; */
   overflow: hidden;
 
+}
+
+#projects {
+  scroll-margin-top: 110px;
 }
 
 .projects h2 {
@@ -612,7 +629,7 @@ footer {
 }
 
 .scheduler-title {
-  width: 100vw;
+  width: 100%;
   font-size: 3em;
   font-family: 'Bebas Neue', sans-serif;
   position: relative;
@@ -687,6 +704,215 @@ footer {
 
 .scheduler-fsm img {
   max-width: 60%;
+}
+
+@media (max-width: 1200px) {
+  .projects {
+    margin-left: 24px;
+    margin-right: 24px;
+  }
+
+  .project:nth-child(odd),
+  .project:nth-child(even) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .project-img {
+    width: 100%;
+  }
+
+  .project img {
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+    object-fit: contain;
+  }
+
+  .project h3,
+  .project p,
+  .language-tag {
+    margin-left: 0;
+  }
+
+  .project p {
+    margin-right: 0;
+  }
+
+  .filter-container {
+    margin-right: 0;
+  }
+
+  .interests-description {
+    max-width: 100%;
+  }
+
+  .interests-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .interest {
+    width: 100%;
+  }
+
+  .interest img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .scheduler-title {
+    width: 100%;
+    font-size: clamp(2.5rem, 7vw, 3.5rem);
+  }
+
+  .scheduler-img,
+  .project-description {
+    width: 90%;
+    max-width: 90%;
+  }
+}
+
+@media (max-width: 600px) {
+  header.nav-container {
+    padding: 6px 10px;
+  }
+
+  nav {
+    padding: 0;
+  }
+
+  nav ul.nav-bar {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .nav-home {
+    flex-basis: 100%;
+    margin-right: 0;
+    text-align: center;
+  }
+
+  nav ul.nav-bar li {
+    padding: 5px 8px;
+  }
+
+  nav ul.nav-bar li a {
+    font-size: 24px;
+  }
+
+  main {
+    padding: 12px;
+  }
+
+  .introduction {
+    padding: 12px 0;
+    margin-top: 35px;
+  }
+
+  .introduction h1 {
+    margin-top: 115px;
+    font-size: clamp(2.5rem, 11vw, 4rem);
+  }
+
+  .introduction p {
+    font-size: 1rem;
+  }
+
+  .design-container {
+    height: auto;
+    min-height: 0;
+    padding: 30px 0;
+  }
+
+  .design-container img {
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+  }
+
+  .projects {
+    margin: 25px 0 0;
+    padding: 12px 0;
+  }
+
+  .projects h2,
+  .section-title h2 {
+    font-size: clamp(3rem, 12vw, 4rem);
+    margin-bottom: 40px;
+  }
+
+  .filter-container {
+    margin-bottom: 40px;
+  }
+
+  .project {
+    margin-bottom: 55px;
+  }
+
+  .project h3 {
+    font-size: 2.25rem;
+  }
+
+  .language-tag {
+    margin: 24px 0 10px;
+  }
+
+  .interests {
+    margin: 30px 0 50px;
+    padding: 12px;
+  }
+
+  .interests-description {
+    max-width: 100%;
+    font-size: 1rem;
+    padding: 12px 0;
+    margin-bottom: 25px;
+  }
+
+  .interests-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .interest img {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .scheduler-title {
+    top: 0;
+    margin-top: 175px;
+    margin-bottom: 20px;
+    font-size: 2.5rem;
+  }
+
+  .scheduler-img,
+  .project-description {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .scheduler-img > img {
+    margin-top: 0;
+  }
+
+  .project-description {
+    font-size: 1rem;
+    padding: 12px 0;
+  }
+
+  .project-description p {
+    margin-bottom: 30px;
+  }
+
+  .brainstorm-sketch > img,
+  .scheduler-ui img,
+  .scheduler-interface img,
+  .scheduler-fsm img {
+    max-width: 100%;
+  }
 }
 
 
