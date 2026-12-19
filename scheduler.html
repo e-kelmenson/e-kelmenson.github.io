@@ -1,57 +1,8 @@
 ---
-layout: home
-title: Welcome to My Website
-description: This is the main page of my personal website.
+layout: default
+title: Scheduler
+description: A productivity application for managing events, calendars, to-do lists, and team coordination.
 ---
-
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ page.title }}</title>
-  <meta name="description" content="{{ page.description }}">
-  <!-- Add your CSS links here -->
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap"
-    rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
-    rel="stylesheet">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Teko:wght@300..700&display=swap"
-    rel="stylesheet">
-
-
-</head>
-
-
-<body>
-  <header class="nav-container">
-    <nav>
-      <ul class="nav-bar">
-        <li><a href="/">Home</a></li>
-        <div class="right-nav">
-          <li><a href="index.html#projects">Projects</a></li>
-          <li><a href="https://github.com/e-kelmenson">GitHub</a></li>
-          <li><a href="/assets/files/EKelmenson_Resume2024.pdf">Resume</a></li>
-        </div>
-      </ul>
-    </nav>
-  </header>
 
   <div class="scheduler-title">
     <h1>Scheduler</h1>
@@ -64,7 +15,7 @@ description: This is the main page of my personal website.
 
  <div class="project-description">
     <p>
-      As a student, one of my biggest struggles is managing all the work I have to do in different classes. 
+      When I was a student, one of my biggest struggles was managing all the work I had to do across different classes.
       I was looking through the app store for the perfect planner app, but none of them were what I was picturing. 
       So, I decided to build my own scheduler program in OCaml with two other students.
     </p>
@@ -99,9 +50,8 @@ description: This is the main page of my personal website.
     </p>
 
     <p>
-      Another issue I face working with my project team is that everyone has busy schedules, 
-      so it can be hard to find times to meet. I decided to add a feature that finds a set of 
-      potential meeting times for a group of people. 
+      Another challenge my project team faced was finding time to meet. I decided to add a feature that finds a set of
+      potential meeting times for a group of people.
     </p>
 
     <p>
@@ -139,19 +89,43 @@ description: This is the main page of my personal website.
     </div>
 
     <p>
-      At this point, once I developed specifications for each of the modules, I could 
+      Once I had developed specifications for each of the modules, I could
       split the work with my team members and begin implementation.
     </p>
 
+    <h2>What we built</h2>
     <p>
-      To be continued...
+      Our finished project was a command-line scheduling application with task, event, and meeting tools. Built by
+      our team of three, it grew to a little over 1,600 lines of OCaml code.
     </p>
 
+    <h3>Task scheduling</h3>
+    <p>
+      Users could load tasks and people from JSON, add, modify, or remove tasks with a name, deadline, duration, and
+      priority, generate schedules, view the next n tasks, and delegate tasks to people. The task scheduler offered six
+      algorithms: FCFS preserves input order; SJF prioritizes shorter tasks; EDF prioritizes earlier deadlines;
+      RR cycles through tasks in one-hour time slices; and SJFRR and EDFRR combine SJF or EDF ordering with Round
+      Robin. Priority breaks ties in SJF and EDF.
+    </p>
+
+    <h3>Events, meetings, and calendar availability</h3>
+    <p>
+      Users could create named event lists and add or remove weighted events with fixed start and end times. The
+      event scheduler could select an optimal set of events. The groups module let users manage group members and
+      find potential meeting times. The application could also read multiple iCalendar (.ics) files to check
+      availability over a specified date and time range.
+    </p>
+
+    <h2>What I learned</h2>
+    <p>
+      I worked on task scheduling and command processing, helped define module boundaries, wrote documented .mli
+      interfaces, and contributed to integration and code review across the project. Working with my team taught me
+      to plan abstractions and interfaces early, document and test components, and coordinate development through
+      version control across a larger codebase.
+    </p>
+    <p>
+      I started Cornell without prior programming experience. Building this project helped me realize how much I
+      enjoy designing a system, breaking it into manageable parts, and building it with other people. It gave me
+      confidence that I could become a software engineer and confirmed this was the kind of work I wanted to pursue.
+    </p>
   </div>
-
-
-  <script src="{{ '/assets/js/script.js' | relative_url }}"></script>
-
-</body>
-
-</html>

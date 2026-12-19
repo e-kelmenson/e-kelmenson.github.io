@@ -11,13 +11,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // Array of texts you want to cycle through
 const texts = [
-  "a computer science student at Cornell University.",
+  "a Cornell University graduate.",
+  "a software developer.",
   "a screenwriter.",
   "an amateur chef.",
   "a videographer.",
   "a competitive gamer.",
   "a drummer.",
-  "a software developer."
 ];
 
 
@@ -78,24 +78,9 @@ function typeAndEraseText() {
 
 // Start the typing animation when the page loads
 document.addEventListener('DOMContentLoaded', () => {
-  typeAndEraseText();
-});
-
-// Get the "Projects" link in the navigation bar
-const projectsLink = document.querySelector('a[href="/projects"]');
-
-// Get the projects section
-const projectsSection = document.getElementById('projects');
-
-// Add an event listener to the "Projects" link
-projectsLink.addEventListener('click', function (event) {
-  // Prevent the default link behavior
-  event.preventDefault();
-
-  // Scroll smoothly to the projects section
-  projectsSection.scrollIntoView({
-    behavior: 'smooth'
-  });
+  if (animatedText) {
+    typeAndEraseText();
+  }
 });
 
 // Select all project elements
@@ -190,6 +175,7 @@ filterProjects('all');
 
 document.addEventListener('DOMContentLoaded', function() {
   const imageElement = document.getElementById('cooking');
+  if (!imageElement) return;
   const imageSources = ['/assets/files/ramen-web.png', '/assets/files/danish-web.png', '/assets/files/curry-web.png', '/assets/files/eggplant-web.png'];
   let currentIndex = 0;
 
@@ -204,6 +190,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 document.addEventListener('DOMContentLoaded', function() {
   const imageElement = document.getElementById('cats');
+  if (!imageElement) return;
   const imageSources = ['/assets/files/moo-web.png', '/assets/files/hoarding-web.png', '/assets/files/pepper-web.png'];
   let currentIndex = 0;
 
@@ -218,6 +205,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 document.addEventListener('DOMContentLoaded', function() {
   const imageElement = document.getElementById('hiking');
+  if (!imageElement) return;
   const imageSources = ['/assets/files/hiking1-web.png', '/assets/files/hiking2-web.png', '/assets/files/hiking3-web.png', '/assets/files/hiking4-web.png', '/assets/files/hiking5-web.png', '/assets/files/hiking6-web.png', '/assets/files/hiking7-web.png', '/assets/files/hiking8-web.png'];
   let currentIndex = 0;
 
@@ -232,6 +220,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 document.addEventListener('DOMContentLoaded', function() {
   const imageElement = document.getElementById('blender');
+  if (!imageElement) return;
   const imageSources = ['/assets/files/blender-web.png', '/assets/files/blender2-web.png'];
   let currentIndex = 0;
 
